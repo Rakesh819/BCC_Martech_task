@@ -1,0 +1,374 @@
+/* =================================
+   HEADER BASE
+================================= */
+
+:host {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.site-header {
+    position: relative;
+    width: 100%;
+    padding: 15px clamp(16px, 3vw, 45px);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(168, 102, 121, 0.12);
+    transition: box-shadow 0.3s ease;
+}
+
+.site-header:hover {
+    box-shadow: 0 8px 30px rgba(60, 40, 45, 0.07);
+}
+
+/* =================================
+   HEADER CONTAINER
+================================= */
+
+.header-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+    min-width: 0;
+}
+
+/* =================================
+   BRAND LOGO
+================================= */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #f7e8eb;
+
+    color: #a86679;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 2vw, 29px);
+    font-weight: 600;
+    letter-spacing: -1px;
+
+    color: #382b30;
+    white-space: nowrap;
+}
+
+.brand-name span {
+    color: #a86679;
+}
+
+/* =================================
+   DESKTOP NAVIGATION
+================================= */
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 auto;
+    min-width: 0;
+
+    gap: clamp(12px, 1.5vw, 24px);
+}
+
+.desktop-nav a {
+    position: relative;
+
+    color: #51464a;
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+    color: #a86679;
+}
+
+/* Navigation Underline */
+
+.desktop-nav a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: #a86679;
+
+    transition: width 0.3s ease;
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav a.active::after {
+    width: 100%;
+}
+
+/* =================================
+   APPOINTMENT BUTTON
+================================= */
+
+.header-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    flex: 0 0 auto;
+
+    padding: 13px 19px;
+
+    border-radius: 50px;
+    background: #a86679;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: all 0.3s ease;
+}
+
+.header-btn:hover {
+    background: #824b5d;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(168, 102, 121, 0.25);
+}
+
+.header-btn span {
+    font-size: 17px;
+}
+
+/* =================================
+   MOBILE MENU
+================================= */
+
+.mobile-menu {
+    display: none;
+    position: relative;
+    flex: 0 0 auto;
+}
+
+/* Hamburger Button */
+
+.mobile-menu summary {
+    list-style: none;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    border-radius: 50%;
+    background: #f7e8eb;
+
+    cursor: pointer;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-menu summary span {
+    width: 21px;
+    height: 2px;
+
+    background: #a86679;
+    border-radius: 5px;
+
+    transition: all 0.3s ease;
+}
+
+/* Hamburger Animation */
+
+.mobile-menu[open] summary span:first-child {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.mobile-menu[open] summary span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu[open] summary span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile Dropdown */
+
+.mobile-nav {
+    position: absolute;
+    top: calc(100% + 18px);
+    right: 0;
+
+    width: min(360px, calc(100vw - 32px));
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    background: #ffffff;
+    border: 1px solid #f0e4e7;
+    border-radius: 18px;
+
+    box-shadow: 0 15px 45px rgba(50, 30, 40, 0.12);
+
+    animation: menuAppear 0.3s ease;
+}
+
+.mobile-nav a {
+    color: #51464a;
+    font-size: 15px;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.mobile-nav a:hover {
+    color: #a86679;
+}
+
+/* Mobile Appointment */
+
+.mobile-nav .mobile-appointment {
+    padding: 14px;
+    border-radius: 50px;
+
+    background: #a86679;
+    color: #ffffff;
+
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Dropdown Animation */
+
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   TABLET AND MOBILE
+================================= */
+
+@media (max-width: 1200px) {
+
+    .desktop-nav,
+    .header-container>.header-btn {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .header-container {
+        gap: 15px;
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+    .site-header {
+        padding: 10px 16px;
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 25px;
+    }
+
+    .brand-name {
+        font-size: 24px;
+    }
+
+    .mobile-menu summary {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mobile-nav {
+        top: calc(100% + 13px);
+        padding: 22px;
+    }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 350px) {
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .brand-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 22px;
+    }
+
+    .header-container {
+        gap: 8px;
+    }
+}

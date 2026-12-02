@@ -1,0 +1,751 @@
+<main class="home-shell" #pageRoot>
+    <!-- HERO: glass UI + Three.js scene -->
+    <section class="hero-section" id="home">
+        <div class="hero-noise" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <div class="eyebrow reveal-item">
+                    <span class="eyebrow-pulse"></span>
+                    WOMEN'S HEALTH, REIMAGINED
+                </div>
+
+                <h1 class="reveal-item">
+                    Your journey.<br />
+                    Your rhythm.<br />
+                    <span class="gradient-text">Your kind of care.</span>
+                </h1>
+
+                <p class="hero-lede reveal-item">
+                    Thoughtful maternity care, clear guidance and a team that makes space for every question —
+                    from the first appointment to the days after birth.
+                </p>
+
+                <div class="hero-actions reveal-item">
+                    <a class="button button-primary" href="#appointment">
+                        Start your journey <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="button button-glass" href="#care-pathways">
+                        Explore care <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+
+                <div class="hero-assurance reveal-item">
+                    <div class="assurance-icon"><span>✳</span></div>
+                    <div>
+                        <strong>Care that moves with you.</strong>
+                        <small>Personal support at every stage of motherhood.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual" #heroVisual>
+                <div class="hero-image-frame">
+                    <img class="hero-image"
+                        src="https://images.unsplash.com/photo-1704901901060-36b29dd3b2cb?auto=format&fit=crop&w=1500&q=88"
+                        alt="Expectant mother in a calm, sunlit setting" fetchpriority="high" />
+                    <div class="hero-image-overlay"></div>
+                    <div class="hero-image-caption">
+                        <span>THE BLOOMCARE EXPERIENCE</span>
+                        <span>01 — 04</span>
+                    </div>
+                </div>
+
+                <div class="hero-3d-layer" aria-hidden="true">
+                    <canvas #heroCanvas></canvas>
+                </div>
+
+                <div class="glass-card hero-float-card">
+                    <div class="lottie-mark" #lottieMark aria-hidden="true"></div>
+                    <div class="float-card-copy">
+                        <span class="glass-label">A LITTLE MORE REASSURANCE</span>
+                        <strong>Here for the<br />big and small moments.</strong>
+                    </div>
+                    <span class="float-card-arrow" aria-hidden="true">↗</span>
+                </div>
+
+                <div class="glass-card hero-side-card">
+                    <span class="side-card-orb" aria-hidden="true"></span>
+                    <div>
+                        <span class="glass-label">YOUR CARE, CONNECTED</span>
+                        <strong>One step at a time.</strong>
+                    </div>
+                </div>
+
+                <span class="hero-vertical-note">BLOOM INTO YOUR NEXT CHAPTER</span>
+            </div>
+        </div>
+
+        <div class="container hero-footer-line">
+            <span>PERSON-CENTRED MATERNITY CARE</span>
+            <a href="#care-pathways"><span class="scroll-indicator"></span> SCROLL TO DISCOVER</a>
+            <span>MADE FOR EVERY MILESTONE</span>
+        </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <section class="marquee-band" aria-label="BloomCare values">
+        <div class="marquee-track">
+            @for (item of marqueeItems; track $index) {
+            <span>{{ item }}</span><i aria-hidden="true">✳</i>
+            }
+        </div>
+    </section>
+
+    <!-- CARE PATHWAYS -->
+    <section class="pathways-section section-space" id="care-pathways">
+        <div class="container">
+            <div class="section-heading motion-reveal">
+                <div>
+                    <span class="section-kicker">CARE THAT MEETS YOU WHERE YOU ARE</span>
+                    <h2>Different chapters.<br /><em>One caring team.</em></h2>
+                </div>
+                <p>
+                    Explore a connected range of women's health and maternity support. Start with what matters to you
+                    today;
+                    we'll help you think about what comes next.
+                </p>
+            </div>
+
+            <div class="pathway-grid">
+                @for (service of services; track service.id; let i = $index) {
+                <article class="pathway-card" [class]="'pathway-card pathway-' + service.tone" data-aos="fade-up"
+                    [attr.data-aos-delay]="i * 110">
+                    <div class="pathway-card-top">
+                        <span class="pathway-number">0{{ i + 1 }} / 0{{ services.length }}</span>
+                        <span class="pathway-icon" aria-hidden="true">{{ service.icon }}</span>
+                    </div>
+                    <div class="pathway-card-body">
+                        <span class="pathway-tag">{{ service.tag }}</span>
+                        <h3>{{ service.title }}</h3>
+                        <p>{{ service.description }}</p>
+                        <a href="#appointment">{{ service.linkLabel }} <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="pathway-card-glow" aria-hidden="true"></div>
+                </article>
+                }
+            </div>
+
+            <div class="pathway-footnote glass-card-light motion-reveal">
+                <span class="footnote-symbol">✦</span>
+                <p><strong>Not sure where to begin?</strong> Tell us what's on your mind. We'll help you find a helpful
+                    next step.</p>
+                <a href="#appointment">Let's talk <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE PREGNANCY JOURNEY -->
+    <section class="journey-section section-space" id="journey">
+        <div class="journey-background-orb journey-orb-one" aria-hidden="true"></div>
+        <div class="journey-background-orb journey-orb-two" aria-hidden="true"></div>
+        <div class="container journey-grid">
+            <div class="journey-copy motion-reveal">
+                <span class="section-kicker section-kicker-light">A JOURNEY THAT'S UNIQUELY YOURS</span>
+                <h2>Small steps.<br /><em>Big changes.</em></h2>
+                <p>
+                    Pregnancy can bring a lot of questions. Use this simple week-by-week guide as a starting point for
+                    conversations with your own care professional.
+                </p>
+                <a class="button button-outline-light" href="#appointment">Talk with our team <span
+                        aria-hidden="true">↗</span></a>
+                <div class="journey-disclaimer">
+                    General educational information only. This guide is not a medical assessment and does not replace
+                    personalised clinical advice.
+                </div>
+            </div>
+
+            <div class="journey-panel glass-card" data-aos="fade-left">
+                <div class="journey-panel-head">
+                    <div>
+                        <span class="glass-label">YOUR PREGNANCY TIMELINE</span>
+                        <h3>Make each week feel a little clearer.</h3>
+                    </div>
+                    <span class="journey-head-icon" aria-hidden="true">✳</span>
+                </div>
+
+                <div class="week-stage-card">
+                    <div class="week-number-wrap">
+                        <span class="week-number">{{ selectedWeek() < 10 ? '0' + selectedWeek() : selectedWeek()
+                                }}</span>
+                                <span class="week-unit">WEEKS</span>
+                    </div>
+                    <div class="week-stage-copy">
+                        <span class="stage-pill">{{ journeyStage().name }}</span>
+                        <h4>{{ journeyStage().title }}</h4>
+                        <p>{{ journeyStage().note }}</p>
+                    </div>
+                    <div class="stage-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+
+                <div class="week-control-head">
+                    <label for="weekRange">Explore a pregnancy week</label>
+                    <output>{{ selectedWeek() }} / 40</output>
+                </div>
+                <input id="weekRange" class="week-range" type="range" min="4" max="40" step="1" [value]="selectedWeek()"
+                    [style.--range-progress]="weekProgress() + '%'" (input)="chooseWeek($any($event.target).value)"
+                    [attr.aria-valuetext]="'Week ' + selectedWeek()" />
+                <div class="week-range-labels"><span>WEEK 04</span><span>WEEK 40</span></div>
+
+                <div class="trimester-tabs" role="group" aria-label="Choose trimester">
+                    <button type="button" [class.active]="selectedWeek() <= 13" (click)="chooseWeek(10)">01
+                        <span>First</span></button>
+                    <button type="button" [class.active]="selectedWeek() > 13 && selectedWeek() <= 27"
+                        (click)="chooseWeek(20)">02 <span>Second</span></button>
+                    <button type="button" [class.active]="selectedWeek() > 27" (click)="chooseWeek(32)">03
+                        <span>Third</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERNITY CARE PLANS -->
+    <section class="plans-section section-space" id="care-plans">
+
+        <div class="plans-glow plans-glow-one"></div>
+        <div class="plans-glow plans-glow-two"></div>
+
+        <div class="container plans-container">
+
+            <!-- Section Heading -->
+            <div class="section-heading plans-heading motion-reveal">
+                <div>
+                    <span class="section-kicker section-kicker-light">
+                        SUPPORT THAT FITS YOUR CHAPTER
+                    </span>
+
+                    <h2>
+                        Choose a path.<br />
+                        <em>Make it yours.</em>
+                    </h2>
+                </div>
+
+                <p>
+                    Discover flexible maternity support options designed
+                    to help you feel informed, prepared and supported
+                    throughout your journey.
+                </p>
+            </div>
+
+            <!-- Plan Cards -->
+            <div class="plans-card-grid">
+
+                @for (plan of carePlans; track plan.id; let i = $index) {
+
+                <article class="plan-card" [class.plan-tone-rose]="plan.tone === 'rose'"
+                    [class.plan-tone-violet]="plan.tone === 'violet'" [class.plan-tone-mint]="plan.tone === 'mint'"
+                    data-aos="fade-up" [attr.data-aos-delay]="i * 120">
+
+                    <!-- Card Header -->
+                    <div class="plan-card-top">
+                        <span class="plan-index">
+                            OPTION 0{{ i + 1 }}
+                        </span>
+
+                        <span class="plan-icon">
+                            {{ plan.icon }}
+                        </span>
+                    </div>
+
+                    <!-- Plan Content -->
+                    <div class="plan-card-copy">
+
+                        <span class="plan-tag">
+                            {{ plan.tagline }}
+                        </span>
+
+                        <h3>{{ plan.name }}</h3>
+
+                        <p>{{ plan.description }}</p>
+
+                    </div>
+
+                    <!-- Pricing -->
+                    <div class="plan-price-block">
+                        <strong>{{ plan.priceLabel }}</strong>
+                        <small>{{ plan.priceNote }}</small>
+                    </div>
+
+                    <!-- Features -->
+                    <ul class="plan-highlight-list">
+
+                        @for (highlight of plan.highlights; track highlight) {
+                        <li>
+                            <span>✓</span>
+                            {{ highlight }}
+                        </li>
+                        }
+
+                    </ul>
+
+                    <!-- CTA -->
+                    <button class="plan-select-button" type="button" (click)="choosePlan(plan.name)">
+
+                        Discuss this option
+
+                        <span>↗</span>
+
+                    </button>
+
+                    <span class="plan-card-aura"></span>
+
+                </article>
+
+                }
+
+            </div>
+
+            <!-- PLAN COMPARISON TABLE -->
+            <div class="plan-comparison glass-card">
+
+                <div class="plan-comparison-heading">
+
+                    <div>
+                        <span class="glass-label">
+                            SIDE-BY-SIDE OVERVIEW
+                        </span>
+
+                        <h3>Compare the support.</h3>
+                    </div>
+
+                    <p>
+                        Explore the differences and discuss the
+                        appropriate support with your care team.
+                    </p>
+
+                </div>
+
+                <div class="plan-table-scroll" role="region" aria-label="Maternity plan comparison" tabindex="0">
+
+                    <table class="plan-table">
+
+                        <thead>
+                            <tr>
+
+                                <th scope="col">
+                                    What you can discuss
+                                </th>
+
+                                @for (plan of carePlans; track plan.id) {
+                                <th scope="col">
+
+                                    <span class="table-plan-name">
+                                        {{ plan.name }}
+                                    </span>
+
+                                    <span class="table-plan-price">
+                                        {{ plan.priceLabel }}
+                                    </span>
+
+                                </th>
+                                }
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @for (row of planComparison; track row.feature) {
+
+                            <tr>
+
+                                <th scope="row">
+                                    {{ row.feature }}
+                                </th>
+
+                                @for (value of row.values; track $index) {
+
+                                <td>
+
+                                    <span class="plan-value" [class.value-included]="value === 'Included'"
+                                        [class.value-empty]="value === '—'"
+                                        [class.value-flexible]="value !== 'Included' && value !== '—'">
+
+                                        @if (value === 'Included') {
+                                        <span>✓</span>
+                                        }
+
+                                        {{ value }}
+
+                                    </span>
+
+                                </td>
+
+                                }
+
+                            </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="plan-demo-disclaimer">
+                    Illustrative demo packages only. Confirm all inclusions,
+                    service availability and pricing with the clinic before
+                    publishing.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT / DIFFERENCE -->
+    <section class="difference-section section-space" id="about">
+        <div class="container difference-grid">
+            <div class="difference-visual motion-reveal">
+                <div class="difference-image-main">
+                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1100&q=85"
+                        alt="A parent sharing a quiet moment with their child" loading="lazy" />
+                </div>
+                <div class="glass-card difference-sticker">
+                    <span class="sticker-icon">✦</span>
+                    <strong>Care is<br /><em>personal.</em></strong>
+                    <small>ALWAYS</small>
+                </div>
+                <div class="difference-image-small">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=650&q=85"
+                        alt="A healthcare professional in a bright consultation space" loading="lazy" />
+                </div>
+                <div class="difference-ring" aria-hidden="true"></div>
+            </div>
+
+            <div class="difference-copy motion-reveal">
+                <span class="section-kicker">THE BLOOMCARE DIFFERENCE</span>
+                <h2>More listening.<br />Less wondering.</h2>
+                <p class="difference-lede">
+                    The best care is not only about appointments. It's about feeling comfortable enough to ask, informed
+                    enough
+                    to choose and supported enough to take the next step.
+                </p>
+                <div class="difference-points">
+                    @for (point of carePrinciples; track point.number) {
+                    <div class="difference-point">
+                        <span>{{ point.number }}</span>
+                        <div><strong>{{ point.title }}</strong><small>{{ point.description }}</small></div>
+                    </div>
+                    }
+                </div>
+                <a class="inline-link" href="#doctors">Get to know the team <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIALISTS -->
+    <section class="specialists-section section-space" id="doctors">
+        <div class="container">
+            <div class="section-heading motion-reveal">
+                <div>
+                    <span class="section-kicker">GOOD PEOPLE, THOUGHTFUL CARE</span>
+                    <h2>Meet the people<br /><em>in your corner.</em></h2>
+                </div>
+                <p>Care starts with a conversation. Get to know the professionals who can help you feel informed and
+                    supported.</p>
+            </div>
+
+            <div class="specialist-grid">
+                @for (doctor of doctors; track doctor.name; let i = $index) {
+                <article class="specialist-card" data-aos="fade-up" [attr.data-aos-delay]="i * 120">
+                    <div class="specialist-photo-wrap">
+                        <img [src]="doctor.image" [alt]="doctor.alt" loading="lazy" />
+                        <span class="specialist-index">0{{ i + 1 }}</span>
+                        <span class="specialist-photo-glass">BLOOMCARE TEAM</span>
+                    </div>
+                    <div class="specialist-details">
+                        <div>
+                            <h3>{{ doctor.name }}</h3>
+                            <p>{{ doctor.role }}</p>
+                        </div>
+                        <a href="#appointment" [attr.aria-label]="'Request a consultation with ' + doctor.name">↗</a>
+                    </div>
+                    <small class="demo-profile-note">DEMO PROFILE · REPLACE WITH VERIFIED DETAILS</small>
+                </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- APPOINTMENT -->
+    <section class="appointment-section section-space" id="appointment">
+        <div class="appointment-backdrop" aria-hidden="true"></div>
+        <div class="container appointment-grid">
+            <div class="appointment-copy motion-reveal">
+                <span class="section-kicker section-kicker-light">A GOOD FIRST STEP</span>
+                <h2>Let's start with<br /><em>a conversation.</em></h2>
+                <p>Share a few details and let our team know how to reach you. We'll help you explore an appropriate
+                    next step.</p>
+                <div class="appointment-contact glass-card">
+                    <span class="contact-icon">↗</span>
+                    <div><small>PREFER TO SPEAK?</small><a href="tel:+910000000000">+91 00000 00000</a></div>
+                </div>
+                <p class="appointment-note">Demo contact details — replace with the clinic's verified phone number and
+                    availability before publishing.</p>
+            </div>
+
+            <div class="appointment-form-card glass-card" data-aos="fade-up">
+                <div class="form-heading">
+                    <div><span class="glass-label">LET'S CONNECT</span>
+                        <h3>Request a call back</h3>
+                    </div>
+                    <span class="form-heading-symbol" aria-hidden="true">✳</span>
+                </div>
+
+                <form [formGroup]="appointmentForm" (ngSubmit)="submitAppointment()" novalidate>
+                    <div class="form-row">
+                        <label>Your name
+                            <input formControlName="name" type="text" placeholder="e.g. Priya Sharma"
+                                autocomplete="name" />
+                            <small class="field-error"
+                                *ngIf="appointmentForm.controls['name'].touched && appointmentForm.controls['name'].invalid">Please
+                                enter at least two characters.</small>
+                        </label>
+                        <label>Email address
+                            <input formControlName="email" type="email" placeholder="you@example.com"
+                                autocomplete="email" />
+                            <small class="field-error"
+                                *ngIf="appointmentForm.controls['email'].touched && appointmentForm.controls['email'].invalid">Enter
+                                a valid email address.</small>
+                        </label>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Phone number
+                            <input formControlName="phone" type="tel" placeholder="Your contact number"
+                                autocomplete="tel" />
+                            <small class="field-error"
+                                *ngIf="appointmentForm.controls['phone'].touched && appointmentForm.controls['phone'].invalid">Enter
+                                a valid contact number.</small>
+                        </label>
+                        <label>What would you like to discuss?
+                            <select formControlName="care">
+                                <option value="Pregnancy care">Pregnancy care</option>
+                                <option value="Women's health">Women's health</option>
+                                <option value="Fertility consultation">Fertility consultation</option>
+                                <option value="Birth preparation">Birth preparation</option>
+                                <option value="Postnatal support">Postnatal support</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <label>Preferred date
+                        <input formControlName="date" type="date" [min]="today" />
+                        <small class="field-error"
+                            *ngIf="appointmentForm.controls['date'].touched && appointmentForm.controls['date'].invalid">Please
+                            choose a preferred date.</small>
+                    </label>
+
+                    <label>Anything else you'd like us to know? <span class="optional-label">OPTIONAL</span>
+                        <textarea formControlName="message" rows="3"
+                            placeholder="Share a little context (optional)"></textarea>
+                    </label>
+
+                    <button class="button button-primary submit-button" type="submit" [disabled]="isSubmitting()">
+                        {{ isSubmitting() ? 'Checking details...' : 'Send appointment request' }} <span
+                            aria-hidden="true">↗</span>
+                    </button>
+
+                    @if (appointmentMessage()) {
+                    <p class="form-feedback" role="status">{{ appointmentMessage() }}</p>
+                    }
+                    <p class="form-privacy">This demo form validates in your browser only. Connect a secure booking API
+                        before collecting real patient information.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRIMESTER CHART SECTION -->
+    <section class="trimester-chart-section section-space" id="trimester-chart">
+
+        <div class="container trimester-chart-container">
+
+            <!-- Heading -->
+            <div class="trimester-chart-heading motion-reveal">
+                <div>
+                    <span class="section-kicker section-kicker-light">
+                        THE 40-WEEK OVERVIEW
+                    </span>
+
+                    <h2>
+                        Three chapters.<br>
+                        <em>One unique journey.</em>
+                    </h2>
+                </div>
+
+                <div class="trimester-chart-current glass-card-light">
+                    <span class="glass-label">YOU ARE EXPLORING</span>
+                    <strong>{{ activeTrimesterPhase().name }}</strong>
+                    <span>Week {{ selectedWeek() }} of your pregnancy guide</span>
+                </div>
+            </div>
+
+            <!-- TIMELINE CHART -->
+            <div class="trimester-chart-track">
+
+                @for (phase of trimesterPhases; track phase.id) {
+                <button type="button" class="trimester-track-segment"
+                    [class.trimester-rose-active]="activeTrimester() === phase.id && phase.tone === 'rose'"
+                    [class.trimester-violet-active]="activeTrimester() === phase.id && phase.tone === 'violet'"
+                    [class.trimester-mint-active]="activeTrimester() === phase.id && phase.tone === 'mint'"
+                    [style.flex-grow]="phase.duration" [attr.aria-pressed]="activeTrimester() === phase.id"
+                    (click)="chooseWeek(phase.selectWeek)">
+
+                    <span class="track-segment-number">{{ phase.number }}</span>
+                    <span class="track-segment-name">{{ phase.name }}</span>
+                    <span class="track-segment-weeks">{{ phase.weekRange }}</span>
+
+                </button>
+                }
+
+            </div>
+
+            <!-- THREE TRIMESTER CARDS -->
+            <div class="trimester-phase-grid">
+
+                @for (phase of trimesterPhases; track phase.id) {
+
+                <article class="trimester-phase-card" [class.phase-card-active]="activeTrimester() === phase.id"
+                    [class.phase-rose]="phase.tone === 'rose'" [class.phase-violet]="phase.tone === 'violet'"
+                    [class.phase-mint]="phase.tone === 'mint'" data-aos="fade-up"
+                    [attr.data-aos-delay]="(phase.id - 1) * 100">
+
+                    <div class="phase-card-meta">
+                        <span>{{ phase.number }} / 03</span>
+                        <span class="phase-card-dot"></span>
+                    </div>
+
+                    <span class="phase-card-range">
+                        {{ phase.weekRange }}
+                    </span>
+
+                    <h3>{{ phase.name }}</h3>
+
+                    <span class="phase-card-tagline">
+                        {{ phase.tagline }}
+                    </span>
+
+                    <p class="phase-card-summary">
+                        {{ phase.summary }}
+                    </p>
+
+                    <div class="phase-focus-title">
+                        CONVERSATIONS TO CONSIDER
+                    </div>
+
+                    <ul>
+                        @for (focus of phase.focusAreas; track focus) {
+                        <li>
+                            <span aria-hidden="true">✦</span>
+                            {{ focus }}
+                        </li>
+                        }
+                    </ul>
+
+                    <button type="button" class="phase-explore-button" (click)="chooseWeek(phase.selectWeek)">
+
+                        Explore this trimester
+                        <span>↗</span>
+
+                    </button>
+
+                </article>
+
+                }
+
+            </div>
+
+            <!-- FOOTNOTE -->
+            <div class="trimester-chart-footnote">
+
+                <span class="chart-footnote-mark">i</span>
+
+                <p>
+                    Week ranges are a general guide. Individual pregnancy
+                    timelines and care schedules vary. Discuss your own care
+                    and any concerns with a qualified healthcare professional.
+                </p>
+
+                <span class="chart-selected-week">
+                    SELECTED: WEEK {{ selectedWeek() }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PATIENT STORY -->
+    <section class="story-section section-space">
+        <div class="container story-grid">
+            <div class="story-aside">
+                <span class="section-kicker">A NOTE FROM THE JOURNEY</span>
+                <span class="story-quote-mark" aria-hidden="true">“</span>
+                <span class="story-index">0{{ activeStory() + 1 }} / 0{{ stories.length }}</span>
+            </div>
+            <div class="story-main" aria-live="polite">
+                <blockquote>{{ currentStory().quote }}</blockquote>
+                <div class="story-meta">
+                    <div><strong>{{ currentStory().name }}</strong><small>{{ currentStory().label }}</small></div>
+                    <div class="story-controls">
+                        <button type="button" (click)="previousStory()" aria-label="Previous story">←</button>
+                        <button type="button" (click)="nextStory()" aria-label="Next story">→</button>
+                    </div>
+                </div>
+                <small class="testimonial-demo-note">ILLUSTRATIVE DEMO COPY · USE APPROVED PATIENT TESTIMONIALS
+                    ONLY</small>
+            </div>
+            <div class="story-decoration" aria-hidden="true">bloom</div>
+        </div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section class="journal-section section-space" id="journal">
+        <div class="container">
+            <div class="section-heading motion-reveal">
+                <div><span class="section-kicker">THOUGHTS, TIPS & LITTLE REMINDERS</span>
+                    <h2>Knowledge for<br /><em>the in-between.</em></h2>
+                </div>
+                <a class="inline-link" href="#appointment">Ask us a question <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="article-grid">
+                @for (article of articles; track article.title; let i = $index) {
+                <article class="article-card" data-aos="fade-up" [attr.data-aos-delay]="i * 110">
+                    <a class="article-image" href="#appointment">
+                        <img [src]="article.image" [alt]="article.alt" loading="lazy" />
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <div class="article-meta"><span>{{ article.category }}</span><span>{{ article.readTime }}</span>
+                    </div>
+                    <h3><a href="#appointment">{{ article.title }}</a></h3>
+                    <p>{{ article.summary }}</p>
+                    <a class="article-link" href="#appointment">Explore the topic <span aria-hidden="true">↗</span></a>
+                </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="closing-section">
+        <div class="closing-orbit closing-orbit-one" aria-hidden="true"></div>
+        <div class="closing-orbit closing-orbit-two" aria-hidden="true"></div>
+        <div class="container closing-inner">
+            <div>
+                <span class="section-kicker section-kicker-light">WHEN YOU'RE READY, WE'RE HERE</span>
+                <h2>Make room for<br /><em>your next chapter.</em></h2>
+            </div>
+            <a class="button button-light" href="#appointment">Let's talk <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+</main>
